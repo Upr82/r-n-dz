@@ -1,9 +1,10 @@
 import { Text, Pressable, PressableProps, StyleSheet, Animated, GestureResponderEvent } from 'react-native';
-import React, { useRef } from 'react';
-import { Colors, FZ, FW, Radius } from '../../tokens';
+import React, { useState } from 'react';
+import { Colors, Fonts, Radius } from '../../tokens';
 
 export function Button({ title, ...props }: PressableProps & { title: string }) {
-  const animatedValue = useRef(new Animated.Value(0)).current;
+  // const animatedValue = useRef(new Animated.Value(0)).current;
+  const [animatedValue] = useState(() => new Animated.Value(0));
   const color = animatedValue.interpolate({
     inputRange: [0, 100],
     outputRange: [Colors.orange, Colors.orangeDark],
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
   },
   text: {
     color: Colors.white,
-    fontSize: FZ.fz16,
-    fontWeight: FW.fw600,
+    fontSize: Fonts.fz16,
+    fontFamily: Fonts.semibold,
   },
 });

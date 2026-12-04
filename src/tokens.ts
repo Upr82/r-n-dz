@@ -7,15 +7,18 @@ export const Colors = {
   orange: '#c67c4e',
   orangeDark: '#a76237',
   orangeLight: '#fff5ee',
+  grayDark: '#2f2d2c',
 };
 
-export const FZ = {
+export const Fonts = {
   fz34: 34,
-  fz16: 16,
+  fz12: 12,
   fz14: 14,
+  fz16: 16,
+  fz18: 18,
+  regular: 'Sora-Regular',
+  semibold: 'Sora-SemiBold',
 };
-
-export const FW = { fw600: '600', fw400: '400' } as const;
 
 export const Radius = {
   r10: 10,

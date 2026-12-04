@@ -1,11 +1,15 @@
 import { StyleSheet, View, Text, Image, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Colors, FZ, FW } from '../tokens';
+import { Colors, Fonts } from '../tokens';
 import { Button } from '../components/button/button';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'expo-router';
 
 export default function HomeScreen() {
-  const animatedText = useRef(new Animated.Value(-74)).current;
+  // const animatedText = useRef(new Animated.Value(-74)).current;
+  const [animatedText] = useState(() => new Animated.Value(-74));
+
+  const router = useRouter();
 
   useEffect(() => {
     const animeFunc = Animated.timing(animatedText, {
@@ -20,7 +24,7 @@ export default function HomeScreen() {
   }, [animatedText]);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.container}>
       <View style={styles.imageContainer}>
         <Image style={styles.image} source={require('../../assets/main_img.png')} />
       </View>
@@ -29,7 +33,7 @@ export default function HomeScreen() {
           Одно из самых вкусных кофе в городе!
         </Animated.Text>
         <Text style={styles.text}>Свежие зёрна, настоящая арабика и бережная обжарка</Text>
-        <Button title="Начать"></Button>
+        <Button title="Начать" onPressIn={() => router.navigate('/catalog')} />
       </View>
     </SafeAreaView>
   );
@@ -47,8 +51,8 @@ const styles = StyleSheet.create({
     marginTop: 'auto',
   },
   title: {
-    fontSize: FZ.fz34,
-    fontWeight: FW.fw600,
+    fontFamily: Fonts.semibold,
+    fontSize: Fonts.fz34,
     lineHeight: 44,
     textAlign: 'center',
     color: Colors.white,
@@ -56,8 +60,8 @@ const styles = StyleSheet.create({
   text: {
     marginTop: 8,
     marginBottom: 24,
-    fontSize: FZ.fz14,
-    fontWeight: FW.fw400,
+    fontFamily: Fonts.regular,
+    fontSize: Fonts.fz14,
     lineHeight: 24,
     textAlign: 'center',
     color: Colors.gray,

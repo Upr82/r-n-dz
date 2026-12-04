@@ -3,10 +3,12 @@ import pluginJs from '@eslint/js';
 import pluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import pluginReact from 'eslint-plugin-react';
 import pluginReactNative from 'eslint-plugin-react-native';
+import pluginReactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default [
+  { ignores: ['.expo/**', 'dist/**', 'web-build/**'] },
   { files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'] },
   {
     languageOptions: {
@@ -20,6 +22,7 @@ export default [
   {
     plugins: {
       'react-native': fixupPluginRules(pluginReactNative),
+      'react-hooks': pluginReactHooks,
     },
     settings: {
       react: {
@@ -36,6 +39,21 @@ export default [
       'react-native/no-raw-text': 2,
       'react-native/no-single-element-style-arrays': 2,
       'react-hooks/exhaustive-deps': 'off',
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/config': 'error',
+      // 'react-hooks/error-boundaries': 'error',
+      // 'react-hooks/gating': 'error',
+      'react-hooks/globals': 'error',
+      // 'react-hooks/immutability': 'error',
+      // 'react-hooks/preserve-manual-memoization': 'error',
+      // 'react-hooks/purity': 'error',
+      'react-hooks/refs': 'error',
+      // 'react-hooks/set-state-in-effect': 'error',
+      'react-hooks/set-state-in-render': 'error',
+      // 'react-hooks/static-components': 'error',
+      // 'react-hooks/unsupported-syntax': 'warn',
+      'react-hooks/use-memo': 'error',
+      'react-hooks/incompatible-library': 'warn',
       'prettier/prettier': [
         'error',
         {
